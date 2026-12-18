@@ -1,6 +1,8 @@
 # Wallora App (Web / PWA)
 
 > Designed and built by [Manav Tyagi](https://manavportfolio.in).
+>
+> **Skills:** managed from the central book [`Manav-Design-Rull-Book`](https://github.com/Manav9495/Manav-Design-Rull-Book) — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply WalloraApp`.
 
 ![Wallora app opening](screenshots/intro.png)
 
@@ -52,13 +54,31 @@ On a phone on the same network, open the app URL in Safari/Chrome and use **Add 
 | `js/light-tunnel.js` | The LightTunnel WebGL backdrop (same file as the website) |
 | `assets` | Symlink to `../Wallora/assets` — the app shares the website's wallpaper and thumbnail library instead of duplicating 89 MB |
 | `manifest.webmanifest` / `sw.js` / `icons/` | Installability: standalone display, app-shell offline cache with runtime image caching, home-screen icons |
+| `skills/` / `skills-lock.json` | 64 installed rule-book skills from Manav-Design-Rull-Book (managed copies — see Skills below) |
 | `screenshots/` | README screenshots |
+
+## Skills
+
+64 skills are installed in `./skills/`, copied from [Manav9495/Manav-Design-Rull-Book](https://github.com/Manav9495/Manav-Design-Rull-Book) (63 on GitHub, plus the local-only `react-bits`) with `skills-lock.json` kept for provenance: the `21st-*` family, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-*`, `light-tunnel`, `prism`, `folder-structure` and the `seo-*` family. Load any by mentioning `@<id>` in a prompt (e.g. `@apple-design review this screen`, `@gravitas`). To refresh, run `node scripts/sync-skills.mjs --apply WalloraApp` from the book (or `--check` to see drift). Project rules live in `AGENTS.md`.
 
 ## Notes
 
 - Demo only: accounts, likes and uploads never leave this browser. There is no server, no real authentication and no payments.
 - The wallpaper library is shared with the website through the `assets` symlink, so keep the `Wallora` and `WalloraApp` folders side by side (or copy `Wallora/assets` in if you move the app).
 - After CSS/JS changes, bump `CACHE` in `sw.js` so installed copies pick them up.
+
+## Deploy (Cloudflare Workers)
+
+Worker name `walloraapp`, config in `wrangler.jsonc` (static assets from the repo root, `.assetsignore` keeps `skills/`, `screenshots/` and other repo-only files out of the upload).
+
+Plain `npx wrangler deploy` fails on Cloudflare with `Missing file or directory: .../assets` — `assets` is a symlink to `../Wallora/assets` for local dev, and the sibling folder doesn't exist in the build. Use the deploy script instead, which materializes a real copy of Wallora's assets first (cloning the public `Wallora` repo in CI; locally it uses `../Wallora/assets` via `WALLORA_ASSETS_SRC`):
+
+```bash
+bash scripts/deploy.sh            # real deploy
+bash scripts/deploy.sh --dry-run  # check only
+```
+
+In the Cloudflare dashboard, set the deploy command to `bash scripts/deploy.sh` (Workers Builds → Settings). Locally the symlink is untouched — the script only replaces it inside the CI checkout.
 
 ## Going native later
 

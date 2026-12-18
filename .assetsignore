@@ -1,0 +1,12 @@
+# Repo-only files: never upload these as Workers static assets.
+# In particular skills/ is the synced rule-book copy (22 MB, ~880 files) —
+# it must not be deployed publicly or count against asset limits.
+skills/
+skills-lock.json
+screenshots/
+AGENTS.md
+scripts/
+.wallora-src/
+.wrangler/
+node_modules/
+.git/
