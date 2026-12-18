@@ -977,6 +977,75 @@ h1 em, .hm-serif {
   .toast { bottom: 96px; }
 }
 
+/* ============================================================
+   Micro-interactions (ported from React Bits)
+   ============================================================ */
+/* Noise: one static seeded grain tile over the app, under intro/sheets/toast */
+.noise-layer {
+  position: absolute; inset: 0; z-index: 50; pointer-events: none;
+  opacity: 0.06; mix-blend-mode: overlay;
+  background-repeat: repeat; background-size: 256px 256px;
+  image-rendering: pixelated;
+}
+
+/* BlurText: words blur in with a stagger (--i set per word) */
+.blur-word {
+  display: inline-block;
+  opacity: 0; filter: blur(8px); transform: translateY(0.18em);
+  transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 38ms);
+}
+.blur-text.is-in .blur-word { opacity: 1; filter: none; transform: none; }
+
+/* WarmTooltip: warm glass label for icon-only buttons */
+.warm-tip {
+  position: fixed; z-index: 120; pointer-events: none;
+  opacity: 0; transform: scale(0.94); filter: blur(4px);
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), filter 0.16s ease;
+}
+.warm-tip.is-open { opacity: 1; transform: none; filter: none; }
+.warm-tip__box {
+  position: absolute; inset: 0; border-radius: 10px;
+  background: rgba(26, 24, 38, 0.94); border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.warm-tip::after {
+  content: ""; position: absolute; left: 50%; bottom: -3px; width: 8px; height: 8px;
+  margin-left: -4px; border-radius: 2px; background: rgba(26, 24, 38, 0.94);
+  transform: rotate(45deg);
+}
+.warm-tip[data-side="bottom"]::after { top: -3px; bottom: auto; }
+.warm-tip__text {
+  position: relative; display: block; padding: 7px 10px;
+  color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.2;
+  letter-spacing: 0; white-space: nowrap;
+}
+
+/* PulseHeart: the like button swells when tapped */
+.detail-like svg { transform-origin: center; }
+.detail-like #detailLikeCount { display: inline-block; }
+.detail-like.is-pulsing { animation: pillSquish 0.56s cubic-bezier(0.23, 1, 0.32, 1); }
+.detail-like.is-pulsing svg { animation: heartPulse 0.56s cubic-bezier(0.23, 1, 0.32, 1); }
+.detail-like.is-pulsing #detailLikeCount { animation: countPop 0.56s cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.32); }
+  60% { transform: scale(0.94); }
+  80% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes pillSquish {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes countPop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
 /* ---------- Fallbacks / preferences ---------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root {

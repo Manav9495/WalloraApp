@@ -184,6 +184,10 @@
     else if (view === "detail") renderDetail();
     else if (view === "upload") renderUpload();
     if (main) main.scrollTop = typeof scrollTop === "number" ? scrollTop : 0;
+    if (window.WalloraEffects) {
+      var shown = document.querySelector('.app-view[data-view="' + view + '"]');
+      if (shown) WalloraEffects.blurText(shown.querySelector("h1"));
+    }
   }
 
   function syncTabs(view) {
@@ -386,7 +390,11 @@
     items = sortItems(items, feedState.sort);
     renderPins(byId("galleryGrid"), items);
     var countEl = byId("feedCount");
-    if (countEl) countEl.textContent = items.length + (items.length === 1 ? " wallpaper" : " wallpapers");
+    if (countEl) {
+      var countLabel = items.length === 1 ? " wallpaper" : " wallpapers";
+      if (window.WalloraEffects) WalloraEffects.countUp(countEl, items.length, { suffix: countLabel, duration: 500 });
+      else countEl.textContent = items.length + countLabel;
+    }
     var emptyEl = byId("galleryEmpty");
     if (emptyEl) {
       emptyEl.hidden = items.length !== 0;
@@ -446,7 +454,16 @@
     var items = q ? sortItems(all.filter(function (w) { return matchesQuery(w, q); }), "featured") : [];
     renderPins(byId("searchResults"), items);
     var countEl = byId("searchCount");
-    if (countEl) countEl.textContent = q ? items.length + (items.length === 1 ? " match" : " matches") : "";
+    if (countEl) {
+      if (q) {
+        var matchLabel = items.length === 1 ? " match" : " matches";
+        if (window.WalloraEffects) WalloraEffects.countUp(countEl, items.length, { suffix: matchLabel, duration: 500 });
+        else countEl.textContent = items.length + matchLabel;
+      } else {
+        countEl.textContent = "";
+        delete countEl.dataset.countValue;
+      }
+    }
     var empty = byId("searchEmpty");
     if (empty) {
       empty.hidden = Boolean(q && items.length);
@@ -502,7 +519,10 @@
     btn.setAttribute("aria-pressed", liked ? "true" : "false");
     var base = statsRaw(item).likes;
     var count = byId("detailLikeCount");
-    if (count) count.textContent = fmtNum(base + (liked ? 1 : 0));
+    if (count) {
+      if (window.WalloraEffects) WalloraEffects.countUp(count, base + (liked ? 1 : 0), { format: fmtNum, duration: 450 });
+      else count.textContent = fmtNum(base + (liked ? 1 : 0));
+    }
   }
 
   function renderDetail() {
@@ -920,6 +940,11 @@
     } else {
       wrap.innerHTML = accountHTML();
       bondAccount();
+      if (window.WalloraEffects) {
+        wrap.querySelectorAll(".profile-stat strong").forEach(function (el) {
+          WalloraEffects.countUp(el, parseInt(el.textContent, 10) || 0, { from: 0, duration: 600 });
+        });
+      }
     }
   }
 
@@ -1060,6 +1085,10 @@
       document.body.classList.add("intro-reveal");
       setInert(false);
       if (main) main.focus({ preventScroll: true });
+      if (window.WalloraEffects) {
+        var currentH1 = document.querySelector('.app-view:not([hidden]) h1');
+        if (currentH1) WalloraEffects.blurText(currentH1);
+      }
       setTimeout(function () { document.body.classList.remove("intro-reveal"); }, 900);
       if (deepLink && itemById[deepLink]) { var id = deepLink; deepLink = null; openDetail(id, null); }
     }
@@ -1163,6 +1192,7 @@
       if (!item || !Store.toggleLike) return;
       Store.toggleLike(item.id);
       syncDetailLike(item);
+      if (window.WalloraEffects) WalloraEffects.pulseLike(detailLike);
     });
     var detailFollow = byId("detailFollow");
     if (detailFollow) detailFollow.addEventListener("click", function () {

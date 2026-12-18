@@ -2,7 +2,7 @@
    opens offline. CSS/JS are network-first with a cache fallback (a cached
    stylesheet never hides a layout fix for a reload); images are cached at
    runtime so browsed wallpapers stay available offline too. */
-var CACHE = "wallora-app-v2";
+var CACHE = "wallora-app-v3";
 var MEDIA = "wallora-media-v1";
 var SHELL = [
   "./",
@@ -13,6 +13,7 @@ var SHELL = [
   "./js/data.js",
   "./js/image-meta.js",
   "./js/store.js",
+  "./js/effects.js",
   "./js/light-tunnel.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
