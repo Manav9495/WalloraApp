@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta name="theme-color" content="#07070d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wallora">
+  <meta name="description"
+    content="The Wallora mobile web app. Browse hand-picked wallpapers by category, preview them full screen, like your favourites and save them to your device.">
+  <title>Wallora: Your wall, your story</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=1">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body class="intro-locked">
+  <noscript>
+    <style>
+      .intro {
+        display: none !important;
+      }
+
+      body.intro-locked {
+        overflow: auto !important;
+      }
+
+      body.intro-locked .tunnel-bg {
+        clip-path: none !important;
+      }
+
+      body.intro-locked .app-header,
+      body.intro-locked .app-main,
+      body.intro-locked .app-tabbar {
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+    </style>
+    <p class="noscript-note">Wallora needs JavaScript to render the collection. Please enable JavaScript
+      in your browser.</p>
+  </noscript>
+  <div class="device-frame">
+    <div class="app-shell" id="appShell">
+      <div class="tunnel-bg" aria-hidden="true"></div>
+
+      <div class="home-statusbar" aria-hidden="true">
+        <span id="statusClock">9:41</span>
+        <span class="dynamic-island"></span>
+        <span class="status-icons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+            <rect x="0" y="7" width="3" height="4" rx="1" />
+            <rect x="4.5" y="5" width="3" height="6" rx="1" />
+            <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
+            <rect x="13.5" y="0" width="3" height="11" rx="1" />
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round">
+            <path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a8 8 0 0 1 9 0" />
+            <circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+          <svg width="25" height="12" viewBox="0 0 27 12">
+            <rect x="0.7" y="0.7" width="21" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.4"
+              stroke-width="1.2" />
+            <rect x="2.2" y="2.2" width="15" height="7.6" rx="1.6" fill="currentColor" />
+            <path d="M24 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity="0.5" />
+          </svg>
+        </span>
+      </div>
+
+      <header class="app-header" id="appHeader">
+        <button type="button" class="app-brand" data-tab="home" aria-label="Wallora home">
+          <span class="brand-mark" aria-hidden="true">W</span>
+          <span class="brand-name">Wallora</span>
+        </button>
+        <div class="app-header-actions">
+          <button type="button" class="icon-btn" id="headerSearchBtn" aria-label="Search wallpapers">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button type="button" class="avatar-btn" id="headerProfileBtn" aria-label="Your profile">
+            <span id="headerAvatar">W</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main" id="appMain" tabindex="-1">
+
+        <!-- ============ HOME / EXPLORE ============ -->
+        <section class="app-view" data-view="home" aria-labelledby="homeTitle">
+          <div class="home-head">
+            <p class="eyebrow" id="homeEyebrow">The collection</p>
+            <h1 id="homeTitle">All <em class="grad">wallpapers</em></h1>
+            <p class="home-sub" id="homeSub">91 hand-picked wallpapers across 12 categories.</p>
+            <button type="button" class="search-pill" id="homeSearchBtn" aria-label="Search wallpapers">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Search wallpapers</span>
+              <span class="search-pill-hint" aria-hidden="true">Tap</span>
+            </button>
+          </div>
+
+          <div class="chip-row" id="categoryChips" aria-label="Categories"></div>
+
+          <div class="feed-tools" aria-label="Filter wallpapers">
+            <label class="select-pill">Orientation
+              <select id="filterOrientation">
+                <option value="">All</option>
+                <option value="portrait">Phone</option>
+                <option value="landscape">Desktop</option>
+                <option value="square">Square</option>
+              </select>
+            </label>
+            <label class="select-pill">Sort
+              <select id="filterSort">
+                <option value="featured">Featured</option>
+                <option value="az">A–Z</option>
+                <option value="za">Z–A</option>
+                <option value="random">Random</option>
+              </select>
+            </label>
+            <button type="button" class="icon-btn" id="shuffleBtn" aria-label="Shuffle wallpapers">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="feed-count-row">
+            <span id="feedCount" aria-live="polite"></span>
+            <button type="button" class="text-btn" id="clearFilters" hidden>Clear filters</button>
+          </div>
+
+          <div class="masonry" id="galleryGrid" data-list="home"></div>
+          <p class="empty" id="galleryEmpty" hidden>No wallpapers match these filters. Try another word, category or
+            orientation.</p>
+        </section>
+
+        <!-- ============ CATEGORIES ============ -->
+        <section class="app-view" data-view="categories" aria-labelledby="categoriesTitle" hidden>
+          <div class="view-head">
+            <p class="eyebrow">Browse</p>
+            <h1 id="categoriesTitle">Categories</h1>
+            <p class="view-sub">Twelve moods, from deep-black AMOLED to wild nature. Pick one to filter the feed.</p>
+          </div>
+          <div class="cat-grid" id="categoryGrid"></div>
+        </section>
+
+        <!-- ============ SEARCH ============ -->
+        <section class="app-view" data-view="search" aria-labelledby="searchTitle" hidden>
+          <div class="view-head view-head--tight">
+            <p class="eyebrow">Find it fast</p>
+            <h1 id="searchTitle">Search</h1>
+          </div>
+          <form class="search-form" id="searchForm" role="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="searchInput" placeholder="Titles, categories, moods…"
+              aria-label="Search wallpapers" autocomplete="off">
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+          </form>
+          <div class="suggest-block" id="searchSuggestWrap">
+            <p class="mini-label">Popular categories</p>
+            <div class="chip-row chip-row--wrap" id="searchSuggest"></div>
+          </div>
+          <p class="feed-count-row solo" id="searchCount" aria-live="polite"></p>
+          <div class="masonry" id="searchResults" data-list="search"></div>
+          <p class="empty" id="searchEmpty">Start typing — or pick a category above.</p>
+        </section>
+
+        <!-- ============ SAVED / LIKED ============ -->
+        <section class="app-view" data-view="saved" aria-labelledby="savedTitle" hidden>
+          <div class="view-head">
+            <p class="eyebrow">Your picks</p>
+            <h1 id="savedTitle">Saved</h1>
+            <p class="view-sub" id="savedCount">Wallpapers you like live here, on this device.</p>
+          </div>
+          <div class="masonry" id="savedGrid" data-list="saved"></div>
+          <div class="empty-state" id="savedEmpty" hidden>
+            <span class="empty-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.4 4.9 13.3a4.8 4.8 0 0 1 6.8-6.8l.3.3.3-.3a4.8 4.8 0 0 1 6.8 6.8L12 20.4Z"
+                  stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2>Nothing saved yet</h2>
+            <p>Tap the heart on any wallpaper and it will wait for you here.</p>
+            <button type="button" class="btn" data-tab="home">Explore wallpapers</button>
+          </div>
+        </section>
+
+        <!-- ============ PROFILE / ACCOUNT ============ -->
+        <section class="app-view" data-view="profile" aria-labelledby="profileTitle" hidden>
+          <div class="view-head">
+            <p class="eyebrow">Your space</p>
+            <h1 id="profileTitle">Profile</h1>
+          </div>
+          <div id="profileContent"></div>
+        </section>
+
+        <!-- ============ WALLPAPER DETAIL ============ -->
+        <section class="app-view app-view--detail" data-view="detail" aria-label="Wallpaper preview" hidden>
+          <div class="detail-top">
+            <button type="button" class="icon-btn glass-btn" id="detailBack" aria-label="Back">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="detail-counter" id="detailCounter"></span>
+            <button type="button" class="icon-btn glass-btn" id="detailShare" aria-label="Share wallpaper">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.8" />
+                <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="detail-media" id="detailMedia">
+            <img class="detail-blur" id="detailBlur" alt="" aria-hidden="true">
+            <img class="detail-img" id="detailImg" alt="">
+            <button type="button" class="detail-arrow detail-arrow--prev" id="detailPrev"
+              aria-label="Previous wallpaper">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="detail-arrow detail-arrow--next" id="detailNext" aria-label="Next wallpaper">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="detail-panel">
+            <span class="cat-pill" id="detailCat"></span>
+            <h2 id="detailTitle"></h2>
+            <div class="detail-author">
+              <span class="avatar avatar-lg" id="detailAvatar" aria-hidden="true">W</span>
+              <div class="detail-author-text">
+                <strong id="detailAuthorName">Wallora</strong>
+                <p id="detailStats"></p>
+              </div>
+              <button type="button" class="btn-ghost btn-small" id="detailFollow" aria-pressed="false">Follow</button>
+            </div>
+            <div class="detail-tags" id="detailTags" aria-label="Tags"></div>
+            <dl class="detail-specs">
+              <div>
+                <dt>Resolution</dt>
+                <dd id="detailRes">—</dd>
+              </div>
+              <div>
+                <dt>Format</dt>
+                <dd id="detailFormat">—</dd>
+              </div>
+              <div>
+                <dt>Category</dt>
+                <dd id="detailSpecCat">—</dd>
+              </div>
+              <div>
+                <dt>License</dt>
+                <dd id="detailLicense">Personal use</dd>
+              </div>
+            </dl>
+            <div class="detail-related-wrap">
+              <h3>More like this</h3>
+              <div class="detail-related" id="detailRelated"></div>
+            </div>
+            <p class="detail-note">Swipe the preview or use ← → to browse. Free to preview; saving needs a free
+              account.</p>
+          </div>
+
+          <div class="detail-bar">
+            <button type="button" class="detail-like" id="detailLike" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span id="detailLikeCount">Like</span>
+            </button>
+            <button type="button" class="btn detail-download" id="detailDownload">Save wallpaper</button>
+          </div>
+        </section>
+
+        <!-- ============ UPLOAD ============ -->
+        <section class="app-view app-view--form" data-view="upload" aria-labelledby="uploadTitle" hidden>
+          <div class="sub-top">
+            <button type="button" class="icon-btn glass-btn" id="uploadBack" aria-label="Back">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <h1 id="uploadTitle">Upload a wallpaper</h1>
+          </div>
+
+          <form class="panel-card" id="uploadForm">
+            <p class="form-error" id="uploadError" role="alert"></p>
+            <div class="field">
+              <label for="uploadTitleInput">Title</label>
+              <input id="uploadTitleInput" type="text" placeholder="e.g. Sunset over the hills" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="uploadCategory">Category</label>
+              <select id="uploadCategory"></select>
+            </div>
+            <div class="field">
+              <label>Image file</label>
+              <label class="upload-dropzone" id="uploadDropzone" for="uploadFile">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" />
+                </svg>
+                <strong>Choose an image</strong>
+                <span>JPG, PNG, WebP or AVIF</span>
+                <input id="uploadFile" type="file" accept="image/*" required>
+              </label>
+              <p class="form-hint" id="uploadFileName">No file chosen</p>
+              <img id="uploadPreview" alt="Upload preview" hidden>
+            </div>
+            <div class="storage-meter">
+              <div class="storage-meter-head"><span>Browser storage</span><span id="uploadStorageHead">0 KB</span></div>
+              <div class="storage-bar" role="progressbar" aria-label="Storage used"><span id="uploadStorageBar"></span>
+              </div>
+              <p class="form-hint" id="uploadStorageDetail"></p>
+            </div>
+            <p class="form-success" id="uploadSuccess" aria-live="polite"></p>
+            <button type="submit" class="btn btn-full">Publish wallpaper</button>
+          </form>
+        </section>
+      </main>
+
+      <nav class="app-tabbar" id="appTabbar" aria-label="App">
+        <button type="button" class="app-tab active" data-tab="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 11 12 3l9 8M5 10v10h14V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Explore
+        </button>
+        <button type="button" class="app-tab" data-tab="categories">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.8" />
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          Browse
+        </button>
+        <button type="button" class="app-tab" data-tab="search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9" />
+            <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+          Search
+        </button>
+        <button type="button" class="app-tab" data-tab="saved">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 20.4 4.9 13.3a4.8 4.8 0 0 1 6.8-6.8l.3.3.3-.3a4.8 4.8 0 0 1 6.8 6.8L12 20.4Z"
+              stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+          Saved
+        </button>
+        <button type="button" class="app-tab" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+          </svg>
+          Profile
+        </button>
+      </nav>
+
+      <!-- Intro: same LightTunnel stage as the website, inside the app screen -->
+      <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Wallora" tabindex="-1">
+        <div class="intro-frame" aria-hidden="true"></div>
+        <div class="intro-shade" aria-hidden="true"></div>
+        <div class="intro-center">
+          <p class="intro-kicker">The wallpaper collection</p>
+          <p class="intro-title">Wallora</p>
+          <p class="intro-tag">Your wall, your story.</p>
+          <button class="btn intro-explore" id="introExplore" type="button">
+            <span>Start exploring</span>
+            <span class="intro-explore-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div class="intro-meta" aria-hidden="true">
+          <span class="intro-meta-side"><span data-count="wallpapers">91</span> wallpapers <span
+              class="intro-meta-dot">·</span> <span data-count="categories">12</span> categories</span>
+          <span class="intro-hint"><span>Tap to enter</span><span class="intro-hint-track"></span></span>
+          <span class="intro-meta-side intro-meta-right">Curated by Manav Tyagi</span>
+        </div>
+      </div>
+
+      <!-- Auth gate sheet -->
+      <div class="sheet-backdrop" id="authGate" hidden>
+        <div class="sheet-card auth-gate-card" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+          <span class="brand-mark auth-gate-mark" aria-hidden="true">W</span>
+          <h2 id="authGateTitle">Create a free account</h2>
+          <p id="authGateText">You need a free Wallora account to save this wallpaper.</p>
+          <button type="button" class="btn btn-full" id="authGateLogin">Log in</button>
+          <button type="button" class="btn-ghost btn-full" id="authGateSignup">Create account</button>
+          <button type="button" class="sheet-dismiss" id="authGateGuest">Continue as guest</button>
+        </div>
+      </div>
+
+      <!-- Edit upload sheet -->
+      <div class="sheet-backdrop" id="editSheet" hidden>
+        <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="editSheetTitle">
+          <div class="sheet-head">
+            <h2 id="editSheetTitle">Edit upload</h2>
+            <button type="button" class="icon-btn" id="editClose" aria-label="Close">✕</button>
+          </div>
+          <form id="editForm">
+            <input type="hidden" id="editId">
+            <div class="field">
+              <label for="editTitle">Title</label>
+              <input id="editTitle" type="text" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="editCategory">Category</label>
+              <select id="editCategory"></select>
+            </div>
+            <div class="sheet-actions">
+              <button type="button" class="btn-danger-ghost" id="editDelete">Delete</button>
+              <button type="submit" class="btn">Save changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Info sheet (About / Credits / install help) -->
+      <div class="sheet-backdrop" id="infoSheet" hidden>
+        <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+          <div class="sheet-head">
+            <h2 id="infoSheetTitle"></h2>
+            <button type="button" class="icon-btn" id="infoClose" aria-label="Close">✕</button>
+          </div>
+          <div class="info-body" id="infoBody"></div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/image-meta.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/light-tunnel.js"></script>
+</body>
+
+</html>
