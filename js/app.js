@@ -1087,7 +1087,12 @@
   function tickClock() {
     var el = byId("statusClock");
     if (!el) return;
-    el.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    /* iOS status-bar style: 12-hour, no leading zero, no AM/PM.
+       Locale formatting renders midnight as "0:00", so format by hand. */
+    var now = new Date();
+    var h = now.getHours() % 12 || 12;
+    var m = String(now.getMinutes()).padStart(2, "0");
+    el.textContent = h + ":" + m;
   }
 
   function initEvents() {
