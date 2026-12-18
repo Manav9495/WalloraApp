@@ -5,6 +5,9 @@
   "observability": {
     "enabled": true
   },
+  "build": {
+    "command": "bash scripts/prepare-assets.sh"
+  },
   "assets": {
     "directory": "."
   }

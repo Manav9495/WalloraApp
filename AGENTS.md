@@ -31,12 +31,11 @@
   drift with `node scripts/sync-skills.mjs --check WalloraApp`.
 - **PWA:** after CSS/JS changes, bump `CACHE` in `sw.js` so installed copies
   pick them up. Keep paths relative.
-- **Deploy (Cloudflare Workers):** never run plain `npx wrangler deploy` —
-  it fails in CI because the `assets` symlink target (`../Wallora/assets`)
-  doesn't exist there. Run `bash scripts/deploy.sh` instead (dashboard
-  deploy command), which materializes Wallora's assets, then deploys.
-  `.assetsignore` keeps `skills/`, `screenshots/` etc. out of the upload;
-  config is `wrangler.jsonc` (worker `walloraapp`).
+- **Deploy (Cloudflare Workers):** `npx wrangler deploy` is enough.
+  `wrangler.jsonc` sets `build.command` to `scripts/prepare-assets.sh`,
+  which wires up `assets` when the `../Wallora/assets` symlink target is
+  missing (CI/Cloudflare) and is a no-op locally. `.assetsignore` keeps
+  `skills/`, `screenshots/` etc. out of the upload; worker is `walloraapp`.
 - **No new pages for updates:** apply changes directly to the existing
   screens in `index.html` / `css/app.css` / `js/app.js` — no separate
   preview, concept or changelog pages.

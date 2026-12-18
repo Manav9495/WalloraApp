@@ -71,14 +71,12 @@ On a phone on the same network, open the app URL in Safari/Chrome and use **Add 
 
 Worker name `walloraapp`, config in `wrangler.jsonc` (static assets from the repo root, `.assetsignore` keeps `skills/`, `screenshots/` and other repo-only files out of the upload).
 
-Plain `npx wrangler deploy` fails on Cloudflare with `Missing file or directory: .../assets` — `assets` is a symlink to `../Wallora/assets` for local dev, and the sibling folder doesn't exist in the build. Use the deploy script instead, which materializes a real copy of Wallora's assets first (cloning the public `Wallora` repo in CI; locally it uses `../Wallora/assets` via `WALLORA_ASSETS_SRC`):
+`assets` is a symlink to `../Wallora/assets` for local dev, and that sibling folder doesn't exist on Cloudflare. So `wrangler.jsonc` wires `build.command` to `scripts/prepare-assets.sh`: plain `npx wrangler deploy` runs it first, and it copies Wallora's assets in (from `WALLORA_ASSETS_SRC`, or a shallow clone of the public `Wallora` repo) only when the symlink doesn't resolve. Locally it is a no-op and the symlink stays.
 
 ```bash
-bash scripts/deploy.sh            # real deploy
-bash scripts/deploy.sh --dry-run  # check only
+npx wrangler deploy           # deploy (assets materialized automatically)
+npx wrangler deploy --dry-run # check only
 ```
-
-In the Cloudflare dashboard, set the deploy command to `bash scripts/deploy.sh` (Workers Builds → Settings). Locally the symlink is untouched — the script only replaces it inside the CI checkout.
 
 ## Going native later
 
