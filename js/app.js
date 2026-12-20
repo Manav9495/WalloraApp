@@ -1,3 +1,4 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /* Wallora App (Web / PWA) - app shell logic.
    Same catalogue, storage and wallpaper rules as the Wallora website, rebuilt
    around app navigation: five bottom tabs, stacked screens, sheets and back
