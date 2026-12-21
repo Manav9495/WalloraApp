@@ -1,5 +1,22 @@
 # WalloraApp — project rules (always remember)
 
+## MANDATORY FIRST RULE: License & IP compliance (MDB-IP-001)
+
+Apply this before any other instruction, even when the request does not mention licensing.
+
+Before importing or reusing any skill, library, asset, font, image, prompt or other external resource:
+
+1. Identify its creator, source URL and license.
+2. Import and preserve the license text, copyright notice and attribution.
+3. Record commercial-use, modification and redistribution restrictions.
+4. Never replace a third-party license with a Manav Portfolio license.
+5. If the license is unclear, mark it `LICENSE-REVIEW-REQUIRED` and stop until it is resolved.
+
+Never assume publicly accessible content is free to use.
+
+- Full rule: `AGENTS.md` in https://github.com/Manav9495/MP-Design-Rull-Book
+- This project's registry: `THIRD-PARTY-NOTICES.md`, `THIRD-PARTY-LICENSES.md`, `LICENSE` and `NOTICE.md`.
+
 - **Brand:** Wallora. Never reintroduce PixelCanvas / pixalCanvas / WallScape naming.
 - **App, not website:** this is the installable PWA companion to `../Wallora/`.
   Same catalogue, same dark Liquid Glass world, same LightTunnel opening.
@@ -25,7 +42,7 @@
   `skills/light-tunnel/references/light-tunnel.js` too.
 - **Skills:** project skills live in the root-level `skills/` folder (64
   skills + `skills-lock.json`, synced from the rule book
-  `Manav-Design-Rull-Book`, the source of truth). Never edit the copies
+  `MP-Design-Rull-Book`, the source of truth). Never edit the copies
   here — update the book, then run
   `node scripts/sync-skills.mjs --apply WalloraApp` from the book, or check
   drift with `node scripts/sync-skills.mjs --check WalloraApp`.

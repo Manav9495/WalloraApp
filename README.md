@@ -9,7 +9,7 @@
 
 > Designed and built by [Manav Tyagi](https://manavportfolio.in).
 >
-> **Skills:** managed from the central book [`Manav-Design-Rull-Book`](https://github.com/Manav9495/Manav-Design-Rull-Book) — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply WalloraApp`.
+> **Skills:** managed from the central book [`MP-Design-Rull-Book`](https://github.com/Manav9495/MP-Design-Rull-Book) — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply WalloraApp`.
 
 ![Wallora app opening](screenshots/intro.png)
 
@@ -61,12 +61,12 @@ On a phone on the same network, open the app URL in Safari/Chrome and use **Add 
 | `js/light-tunnel.js` | The LightTunnel WebGL backdrop (same file as the website) |
 | `assets` | Symlink to `../Wallora/assets` — the app shares the website's wallpaper and thumbnail library instead of duplicating 89 MB |
 | `manifest.webmanifest` / `sw.js` / `icons/` | Installability: standalone display, app-shell offline cache with runtime image caching, home-screen icons |
-| `skills/` / `skills-lock.json` | 64 installed rule-book skills from Manav-Design-Rull-Book (managed copies — see Skills below) |
+| `skills/` / `skills-lock.json` | 64 installed rule-book skills from MP-Design-Rull-Book (managed copies — see Skills below) |
 | `screenshots/` | README screenshots |
 
 ## Skills
 
-64 skills are installed in `./skills/`, copied from [Manav9495/Manav-Design-Rull-Book](https://github.com/Manav9495/Manav-Design-Rull-Book) (63 on GitHub, plus the local-only `react-bits`) with `skills-lock.json` kept for provenance: the `21st-*` family, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-*`, `light-tunnel`, `prism`, `folder-structure` and the `seo-*` family. Load any by mentioning `@<id>` in a prompt (e.g. `@apple-design review this screen`, `@gravitas`). To refresh, run `node scripts/sync-skills.mjs --apply WalloraApp` from the book (or `--check` to see drift). Project rules live in `AGENTS.md`.
+64 skills are installed in `./skills/`, copied from [Manav9495/MP-Design-Rull-Book](https://github.com/Manav9495/MP-Design-Rull-Book) (63 on GitHub, plus the local-only `react-bits`) with `skills-lock.json` kept for provenance: the `21st-*` family, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-*`, `light-tunnel`, `prism`, `folder-structure` and the `seo-*` family. Load any by mentioning `@<id>` in a prompt (e.g. `@apple-design review this screen`, `@gravitas`). To refresh, run `node scripts/sync-skills.mjs --apply WalloraApp` from the book (or `--check` to see drift). Project rules live in `AGENTS.md`.
 
 ## Notes
 
@@ -91,18 +91,26 @@ This codebase is the fastest path to store apps: wrap it with **Capacitor** (`np
 
 ## Licences
 
-This repository is governed by the licence in the root [`LICENSE`](LICENSE) file
-(ManavPortfolio Proprietary). Other Manav Portfolio licences are maintained on the
-portfolio and apply only as described for this project below — they do not all
-govern the same files at the same time.
+This repository is **mixed-license and source-available** - it is not open source.
+The root [`LICENSE`](LICENSE) is the primary project licence (PolyForm Noncommercial 1.0.0); other Manav
+Portfolio licences apply only to the content types described below, and
+third-party material always keeps its original licence.
 
 | Licence | How it applies to this project | Details |
 | --- | --- | --- |
 | ManavPortfolio Proprietary | Screens, flows, branding and copy in this repository are Manav Portfolio property. Educational and inspirational viewing is welcome; copying, redistribution or commercial reuse requires prior written permission. | [licensing-proprietary](https://manavportfolio.in/licensing-proprietary.html) |
 | PolyForm Noncommercial | The website/application code in this repository may be run, copied and modified for noncommercial purposes. Commercial use requires prior written permission. | [licensing-polyform](https://manavportfolio.in/licensing-polyform.html) |
-| CC BY-NC 4.0 | Reference only — applies if AI Agent Skills or prompt collections are added to this repository. | [licensing-cc-by-nc](https://manavportfolio.in/licensing-cc-by-nc.html) |
+| CC BY-NC 4.0 | Applies to Manav Tyagi's original skill instructions and prompt collections; imported third-party skills keep their own licences (see THIRD-PARTY-NOTICES.md). | [licensing-cc-by-nc](https://manavportfolio.in/licensing-cc-by-nc.html) |
 | CC BY-NC-ND 4.0 | Reference only — applies to original illustrations if any are added to this repository. | [licensing-cc-by-nc-nd](https://manavportfolio.in/licensing-cc-by-nc-nd.html) |
+
+- Imported skills, libraries, fonts, icons and images keep their upstream licences
+  and attribution - see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+- Skills are synced from the central
+  [Manav Design Rule Book](https://github.com/Manav9495/MP-Design-Rull-Book);
+  see [`RULE-BOOK.md`](RULE-BOOK.md).
 
 For licensing or collaboration enquiries, write to
 [contact@manavportfolio.in](mailto:contact@manavportfolio.in).
+
+Copyright (c) 2026 Manav Tyagi · [manavportfolio.in](https://manavportfolio.in) · contact@manavportfolio.in
 
